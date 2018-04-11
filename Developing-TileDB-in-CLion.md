@@ -25,6 +25,12 @@ CLion has special support for tests using the [Catch](https://github.com/catchor
 1. Edit your run configurations (Run menu -> Edit configurations).
 2. Add a new "Catch" configuration by clicking the "+" button.
 3. Choose the `tiledb_unit` target for the Catch configuration.
-4. On macOS, add an environment variable as well: `DYLD_FORCE_FLAT_NAMESPACE=1`.
+
+**If -DTILEDB_HDFS=ON**
+
+4. (macOS Only) If building / testing against HDFS, [enable JVM signal chaining](https://docs.oracle.com/javase/9/vm/signal-chaining.htm#JSJVM-GUID-CB49A2A7-2A9F-4C18-948F-6D4A96FF688D) for Catch:
+  * Add environment variable: `DYLD_FORCE_FLAT_NAMESPACE=1`
+
+**Note**: Catch should automatically properly link to the libjsig library during the build process
 
 Now you should be able to run and debug the unit tests within CLion.
