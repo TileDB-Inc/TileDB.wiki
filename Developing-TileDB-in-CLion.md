@@ -1,0 +1,30 @@
+# Developing TileDB in CLion
+
+[CLion](https://www.jetbrains.com/clion/) is an IDE for C++ development that has good support for CMake-based project. However, it does not handle very well the CMake structure used by TileDB, referred to as a "superbuild" (see [this issue](https://youtrack.jetbrains.com/issue/CPP-11484)).
+
+## Superbuild structure
+
+In the superbuild, all of the dependencies of TileDB are managed using [CMake external projects](https://cmake.org/cmake/help/latest/module/ExternalProject.html). This allows us to automatically and portably install TileDB dependencies without relying on external package managers, or requiring superuser privileges.
+
+During the initial configuration phase, when you first invoke `cmake`, we check for the dependencies in standard system locations. If a dependency is not found, it is added as an external project (EP). We also add TileDB itself as an EP, to allow us to express a dependency graph across EPs (the TileDB EP depends on the dependency EPs). Next, when you start the build by invoking `make` or `cmake --build .`, any EPs that were added are first downloaded, configured, built and installed in the TileDB build directory. 
+
+The TileDB EP is processed last. The TileDB EP simply invokes `cmake` inside the `tiledb` build directory, as there is no download step. This configures and starts the build for TileDB itself, now that the dependencies have been installed in a known location.
+
+## Configuring CLion
+
+CLion does not know about the build targets within the TileDB external project. Therefore, when you first set up the TileDB project in CLion, you should follow these steps:
+
+1. Run the default `Build All` target once in the Debug profile. This will invoke the superbuild and build the dependencies.
+2. Edit the CMake "Profile" in CLion for the profile you just built (Debug) and add the CMake build option `-DTILEDB_CMAKE_IDE=ON`. This will disable the superbuild for the Debug configuration, which will cause the normal TileDB build targets to be available to CLion.
+3. Repeat this process as required for the other profiles (like Release).
+
+## Running the unit tests in CLion
+
+CLion has special support for tests using the [Catch](https://github.com/catchorg/Catch2) framework. Follow these steps:
+
+1. Edit your run configurations (Run menu -> Edit configurations).
+2. Add a new "Catch" configuration by clicking the "+" button.
+3. Choose the `tiledb_unit` target for the Catch configuration.
+4. On macOS, add an environment variable as well: `DYLD_FORCE_FLAT_NAMESPACE=1`.
+
+Now you should be able to run and debug the unit tests within CLion.
