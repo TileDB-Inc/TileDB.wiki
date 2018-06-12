@@ -26,3 +26,5 @@ $ make check
 4. `make -j4 check`
 
 The only difference here is the second `cmake` step.
+
+**Note**: If any tests fail, the created buckets may not be removed. Remember to remove them manually after test failures.
