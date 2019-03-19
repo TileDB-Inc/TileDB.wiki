@@ -14,7 +14,7 @@ The TileDB EP is processed last. The TileDB EP simply invokes `cmake` inside the
 
 CLion does not know about the build targets within the TileDB external project. Therefore, when you first set up the TileDB project in CLion, you should follow these steps:
 
-1. Run the default `Build All` target once in the Debug profile. This will invoke the superbuild and build the dependencies.
+1. Run the default `Build All` target once in the Debug profile. This will invoke the superbuild and build the dependencies. If you don't have a `Build All` target you can create one via `Edit Configurations -> Application -> Add new configuration`.
 2. Edit the CMake "Profile" in CLion for the profile you just built (Debug) and add the CMake build option `-DTILEDB_CMAKE_IDE=ON`. This will disable the superbuild for the Debug configuration, which will cause the normal TileDB build targets to be available to CLion.
 3. Repeat this process as required for the other profiles (like Release).
 
