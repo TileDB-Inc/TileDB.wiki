@@ -35,7 +35,7 @@ CLion has special support for tests using the [Catch](https://github.com/catchor
 
 Now you should be able to run and debug the unit tests within CLion.
 
-## Remote deployment
+## Remote development
 
 It's possible to set up a Clion project to remote deploy / debug a project on external servers using your local Clion IDE.  This is useful for building / deploying / testing on beefier servers on EC2 for instance.
 
