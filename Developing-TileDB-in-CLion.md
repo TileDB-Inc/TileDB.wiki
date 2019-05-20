@@ -35,6 +35,22 @@ CLion has special support for tests using the [Catch](https://github.com/catchor
 
 Now you should be able to run and debug the unit tests within CLion.
 
+## Developing special configurations
+
+If the build configuration you're developing requires a specific build option (e.g. `TILEDB_S3` or `TILEDB_SERIALIZATION`) you may run into the issue that CLion does not pick up the corresponding preprocessor definitions. This means that portions of code with `#ifdef TILEDB_SERIALIZATION` will be marked as unreachable by CLion, even if you set the option `-DTILEDB_SERIALIZATION=ON` during configuration time. Code highlighting, syntax checking, etc. will be disabled in these regions.
+
+The current method to fix this is to manually define the corresponding definition on the toplevel `CMakeLists.txt` file. E.g. for serialization, edit `TileDB/CMakeLists.txt` and below the section with all of the `option(...)` lines, add the explicit definition:
+
+```
+# Don't commit this!
+set(TILEDB_SERIALIZATION ON)
+add_definitions(-DTILEDB_SERIALIZATION)
+```
+
+Then reload the project in CLion with `Tools -> CMake -> Reset Cache and Reload Project`.
+
+**TODO:** Would love to have a better method for this.
+
 ## Remote development
 
 It's possible to set up a Clion project to remote deploy / debug a project on external servers using your local Clion IDE.  This is useful for building / deploying / testing on beefier servers on EC2 for instance.
