@@ -1,6 +1,25 @@
 # AWS Linux
 
-Install dependencies:
+## Connect to the EC2 Instance
+
+   * Spin up a new EC2 instance, download the key-pair file (`<name>.pem`)
+   * Copy the key-pair file to ~/.ssh
+
+    cp <key-pair-name>.pem ~./ssh
+
+   * Copy the Public DNS of the EC2 instance (AWS console, or right-click -> connect)
+   * Edit ~/.ssh/config
+   
+    Host tiledb_dev
+       User ec2-user
+       HostName <Public DNS>.compute-1.amazonaws.com
+       IdentityFile ~/.ssh/<key-pair-name>.pem 
+
+   * Test connection
+
+    ssh tiledb_dev
+
+## Install dependencies:
 
     sudo yum groupinstall -y "Development Tools"
     sudo yum install -y git, wget
