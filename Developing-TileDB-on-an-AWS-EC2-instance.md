@@ -36,7 +36,10 @@
    * Search Extension MarketPlace for "Remote Development" -> Install Extension -> Restart
    * Left Side Bar -> Remote SSH -> Connections -> `tiledb_dev`
 
-   Editing Files:
+   Install C++ / Python Extensions:
+   * Menu -> View -> Extensions -> Search "C++" -> Install on SSH:Tiledb_dev
+
+   Browse Files:
    * Left Side Bar-> Explorer (Top) -> Open Folder -> Select top-level folder on SSH host
    
    Terminal:
