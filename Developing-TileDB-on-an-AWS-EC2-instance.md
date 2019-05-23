@@ -37,7 +37,7 @@
    * Left Side Bar -> Remote SSH -> Connections -> `tiledb_dev`
 
    Editing Files:
-   * Explorer -> Open Folder -> Select top-level folder on SSH host
+   * Left Side Bar-> Explorer (Top) -> Open Folder -> Select top-level folder on SSH host
    
    Terminal:
    * Menu -> Terminal -> New Terminal
