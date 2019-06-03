@@ -13,7 +13,7 @@
    
     Host tiledb_dev
        User ec2-user
-       HostName <Public DNS>.compute-1.amazonaws.com
+       HostName <Public DNS / IP>
        IdentityFile ~/.ssh/<key-pair-name>.pem 
 
    * Test connection
