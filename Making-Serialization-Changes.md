@@ -78,7 +78,8 @@ If you have build the super build of tiledb you can find capnp located in `$BUIL
 
 To run from the super build:
 ```
-$BUILD_DIR/externals/install/bin/capnp compile -I $BUILD_DIR/externals/install/include/capnp -oc++ tiledb-rest.capnp
+export BUILD_DIR=/path/to/tiledb_build
+PATH=${PATH}:$BUILD_DIR/externals/install/bin $BUILD_DIR/externals/install/bin/capnp compile -I $BUILD_DIR/externals/install/include/capnp -oc++ tiledb-rest.capnp
 ```
 
 ##### Using System Cap'n Proto
