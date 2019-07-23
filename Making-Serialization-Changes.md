@@ -90,6 +90,10 @@ The following command should be used for generating the tiledb-rest classes.
 capnp compile -oc++ tiledb-rest.capnp
 ```
 
+#### Copying Generated Classes to TileDB
+
+The commands above will produce two files tiledb-rest.capnp.c++ and tiledb-rest.capnp.h which you must copy to `$TILDB_DIR/tiledb/sm/serialization/`
+
 #### Updating the to/from_capnp functions
 
 Based on the changes to serialization it also important to update the relevant `*_to_capnp` or `*_from_capnp` sections of code located in `$TILDB_DIR/tiledb/sm/serialization/array_schema.cc` or `$TILDB_DIR/tiledb/sm/serialization/query.cc`.
