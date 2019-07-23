@@ -72,15 +72,23 @@ After the specification has been updated new c++ classes must be generated.
 
 You must use the capnp compile command to generate the new classes. 
 
-**!!Important!!** the version of capnp must match with the version used by libtiledb, currently this is `0.6.1`.
+##### Cap'n Proto from Super Build
+
+If you have build the super build of tiledb you can find capnp located in `$BUILD_DIR/externals/install/bin/capnp`
+
+To run from the super build:
+```
+$BUILD_DIR/externals/install/bin/capnp compile -I $BUILD_DIR/externals/install/include/capnp -oc++ tiledb-rest.capnp
+```
+
+##### Using System Cap'n Proto
+
+If you are using a Cap'n Proto that is globally installed on your system, you must use Cap'n Proto 0.6.1
+
+The following command should be used for generating the tiledb-rest classes.
 ```
 capnp compile -oc++ tiledb-rest.capnp
 ```
-
-This will produce two files `tiledb-rest.capnp.c++` and `tiledb-rest.capnp.h` which you must copy to `$TILDB_DIR/tiledb/sm/serialization/`
-
-Note: If you have build the super build of tiledb you can find capnp located in `$BUILD_DIR/externals/install/bin/capnp`
-
 
 #### Updating the to/from_capnp functions
 
