@@ -11,6 +11,18 @@ There are two specifications that must be updated when making changes to the ser
 First the Cap'n Proto spec file must be updated, it is located in the [TileDB-REST repo](
 https://github.com/TileDB-Inc/TileDB-REST/blob/master/tiledb-rest.capnp).
 
+### Updating the Cap'n Proto Specification
+
+First step to updating the spec is cloning the appropriate repository and creating a new branch to work on:
+
+```
+git clone git@github.com:TileDB-Inc/TileDB-REST.git
+cd TileDB-REST
+git checkout -b <branch_name>
+```
+
+Now you can edit the `tiledb-rest.capnp` file as appropriate.
+
 The important notes about making backward compatible changes are, new structure or fields can be added anywhere in the file. New fields must have id larger than any existing field of a struct (i.e. they must numerically be added to the end of the structures).
 
 Take the following example specification:
