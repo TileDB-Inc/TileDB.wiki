@@ -8,20 +8,12 @@ There are two specifications that must be updated when making changes to the ser
 
 ### Cap'n Proto
 
-First the Cap'n Proto spec file must be updated, it is located in the [TileDB-REST repo](
-https://github.com/TileDB-Inc/TileDB-REST/blob/master/tiledb-rest.capnp).
+First the Cap'n Proto spec file must be updated, it is located in the [tiledb/sm/serialization](
+https://github.com/TileDB-Inc/TileDB/blob/dev/tiledb/sm/serialization/tiledb-rest.capnp) folder.
 
 ### Updating the Cap'n Proto Specification
 
-First step to updating the spec is cloning the appropriate repository and creating a new branch to work on:
-
-```
-git clone git@github.com:TileDB-Inc/TileDB-REST.git
-cd TileDB-REST
-git checkout -b <branch_name>
-```
-
-Now you can edit the `tiledb-rest.capnp` file as appropriate.
+Edit the `tiledb-rest.capnp` file as appropriate.
 
 The important notes about making backward compatible changes are, new structure or fields can be added anywhere in the file. New fields must have id larger than any existing field of a struct (i.e. they must numerically be added to the end of the structures).
 
@@ -103,8 +95,17 @@ More details to come..
 
 ### OpenAPI Spec
 
-The openAPI specification is needed for non libtiledb usage. Any PR changing the Cap'n Proto specification must also update the openAPI speficiation.
+The openAPI specification is needed for non libtiledb usage. Any PR changing the Cap'n Proto specification must also update the openAPI specification.
 
-More details soon...
 
-https://github.com/TileDB-Inc/TileDB-REST/blob/2cae7fe61805f701e7c30569176721eb67d60781/swagger.yml#L470
+First step to updating the openapi spec is cloning the appropriate repository and creating a new branch to work on:
+
+```
+git clone git@github.com:TileDB-Inc/TileDB-Cloud-API-Spec.git
+cd TileDB-Cloud-API-Spec
+git checkout -b <branch_name>
+```
+
+Then edit the relevant model, just as you did with the capnproto spec file:
+
+https://github.com/TileDB-Inc/TileDB-Cloud-API-Spec/blob/master/openapi-v1.yaml
