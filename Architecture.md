@@ -15,6 +15,13 @@ Python API: https://github.com/TileDB-Inc/TileDB-Py
 R API: https://github.com/TileDB-Inc/TileDB-R  
 Go API: https://github.com/TileDB-Inc/TileDB-Go
 
+## Array
+TODO: diagram in-memory representation of files
+
 ## Storage Manager
+
+## IO Path
+
+## Tile
 
 ## VFS
