@@ -5,16 +5,14 @@
 ## API
 [[images/API.png]]
 
+The lowest-level public interface into the TileDB library is through the C API. The symbols from the C++ source are not exported. All other APIs wrap the C API, including the C++ API.
 
+Both the C and C++ APIs are included in the core repository. All other APIs reside in their own repository. Everything in the core source (https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm) except for the `c_api` and `cpp_api` directories are inaccessible outside of the source itself.
 
-C API: https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm/c_api
-
-C++ API: https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm/cpp_api
-
-Python API: https://github.com/TileDB-Inc/TileDB-Py
-
-R API: https://github.com/TileDB-Inc/TileDB-R
-
-Go API: https://github.com/TileDB-Inc/TileDB-Go
+C API: https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm/c_api  
+C++ API: https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm/cpp_api  
+Python API: https://github.com/TileDB-Inc/TileDB-Py  
+R API: https://github.com/TileDB-Inc/TileDB-R  
+Go API: https://github.com/TileDB-Inc/TileDB-Go  
 
 ## VFS
