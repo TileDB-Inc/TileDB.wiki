@@ -18,5 +18,3 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 ## Storage Manager
 
 ## VFS
-
-## Threading Model
