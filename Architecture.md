@@ -4,6 +4,6 @@
 
 ## API
 
-[[images/API.png | height = 250px ]]
+[[images/API.png]]
 
 ## VFS
