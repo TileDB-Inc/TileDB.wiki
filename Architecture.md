@@ -18,21 +18,21 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 This is a broad but non-exhaustive ownership graph of the major classes within the TileDB core. 
 
-**Array**: A single TileDB array.  
+**Array**: An in-memory representation of a single on-disk TileDB array.  
 **ArraySchema**: Defines an array.  
 **Attribute**: Defines a single attribut.  
 **Domain**: Defines the array domain.  
 **Dimension**: Defines a dimension within the array domain.  
-**FragmentMetadata**:  
-**RTree**:  
-**Context**:  
-**StorageManager**:  
-**VFS**:  
-**Posix**:  
-**Win**:  
-**S3**:  
-**Azure**:  
-**GCS**:  
+**FragmentMetadata**:  An in-memory representation of a single on-disk fragment's metadata.  
+**RTree**: Contains minimum bounding rectangles (MBRs) for a single fragment.    
+**Context**: A session state.   
+**StorageManager**: Facilitates all access between the user and the on-disk files.  
+**VFS**: The virtual filesystem interface that abstracts IO from the configured backend/filesystem.  
+**Posix**: IO interface to a POSIX-compliant filesystem.  
+**Win**: IO interface to a Windows filesystem.  
+**S3**: IO interface to an S3 bucket.  
+**Azure**: IO interface to an Azure Storage Blob.  
+**GCS**: IO interface to a Google Cloud Storage Bucket.  
 **Consolidator**:  
 **Query**:  
 **Reader**:  
