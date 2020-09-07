@@ -14,6 +14,9 @@ R API: https://github.com/TileDB-Inc/TileDB-R
 Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 ## Overview
+[[images/overview.png]]
+
+This is a broad but non-exhaustive ownership graph of the major classes within the TileDB core. 
 
 ## Array
 TODO: diagram in-memory representation of files
