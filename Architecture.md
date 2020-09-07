@@ -1,5 +1,3 @@
-# Architecture
-
 ## API
 [[images/API.png]]
 
