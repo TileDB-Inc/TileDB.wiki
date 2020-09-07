@@ -18,6 +18,31 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 This is a broad but non-exhaustive ownership graph of the major classes within the TileDB core. 
 
+**Array**:
+**ArraySchema**:
+**Attribute**:
+**Domain**:
+**Dimension**:
+**FragmentMetadata**:
+**RTree**:
+**Context**:
+**StorageManager**:
+**VFS**:
+**Posix**:
+**Win**:
+**S3**:
+**Azure**:
+**GCS**:
+**Consolidator**:
+**Query**:
+**Reader**:
+**SubarrayPartioner**:
+**Subarray**:
+**FilterPipeline**:
+**Tile**:
+**ChunkedBuffer**:
+**Write**:
+
 ## Array
 TODO: diagram in-memory representation of files
 
