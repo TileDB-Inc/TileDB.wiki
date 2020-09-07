@@ -33,15 +33,15 @@ This is a broad but non-exhaustive ownership graph of the major classes within t
 **S3**: IO interface to an S3 bucket.  
 **Azure**: IO interface to an Azure Storage Blob.  
 **GCS**: IO interface to a Google Cloud Storage Bucket.  
-**Consolidator**:  
-**Query**:  
-**Reader**:  
-**SubarrayPartioner**:  
-**Subarray**:  
-**FilterPipeline**:  
-**Tile**:  
-**ChunkedBuffer**:  
-**Write**:  
+**Consolidator**: Implements the consolidation operations for fragment data, fragment metadata, and array metadata.    
+**Query**: Defines and provides state for a single IO query.  
+**Reader**: IO state for a read-query.  
+**SubarrayPartioner**: Slices a single subarray into smaller subarrays.   
+**Subarray**: Defines the bounds of an IO operation within an array.  
+**FilterPipeline**: Transforms data between memory and disk during an IO operation, depending on the defined filters within the schema.  
+**Tile**:  An in-memory representation of an on-disk data tile.  
+**ChunkedBuffer**: Organizes tile data into chunks.     
+**Write**: IO state for a write-query.  
 
 ## Array
 TODO: diagram in-memory representation of files
