@@ -18,11 +18,11 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 This is a broad but non-exhaustive ownership graph of the major classes within the TileDB core. 
 
-**Array**:  
-**ArraySchema**:  
-**Attribute**:  
-**Domain**:  
-**Dimension**:  
+**Array**: A single TileDB array.  
+**ArraySchema**: Defines an array.  
+**Attribute**: Defines a single attribut.  
+**Domain**: Defines the array domain.  
+**Dimension**: Defines a dimension within the array domain.  
 **FragmentMetadata**:  
 **RTree**:  
 **Context**:  
