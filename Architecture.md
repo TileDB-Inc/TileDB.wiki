@@ -44,7 +44,7 @@ This is a broad but non-exhaustive ownership graph of the major classes within t
 **Write**: IO state for a write-query.  
 
 ## Array
-TODO: diagram in-memory representation of files
+[[images/array.png]]
 
 ## Storage Manager
 
