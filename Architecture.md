@@ -46,6 +46,8 @@ This is a broad but non-exhaustive ownership graph of the major classes within t
 ## Array
 [[images/array.png]]
 
+The current on-disk format spec can be found here: https://github.com/TileDB-Inc/TileDB/blob/dev/format_spec/FORMAT_SPEC.md. The `Array` class provides an in-memory representation of a single TileDB array. The `ArraySchema` class stores the contents of the `__array_schema.tdb` file. The `Domain`, `Dimension`, and `Attribute` classes represent the sections of the array schema that they are named for. The `Metadata` class represents the `__meta` directory and nested files. The `FragmentMetadata` represents a single `__fragment_metadata.tdb` file, one per fragment. Tile data (e.g. `attr.tdb` and `attr_var.tdb`) is stored within instances of `Tile`.
+
 ## Storage Manager
 
 ## IO Path
