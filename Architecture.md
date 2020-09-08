@@ -56,8 +56,17 @@ The `Array` class provides an in-memory representation of a single TileDB array.
 ## Tile
 
 ## VFS
+
+The VFS (**v**irtual **f**ile**s**ystem) provides a filesystem-like interface file management and IO. It abstracts one of the six currently-available "backends" (sometimes referred to as "filesystems"). The available backends are: POSIX, Windows, AWS S3, Azure Blob Storage, Google Cloud Storage, and Hadoop Distributed File System.
+
 ### Read Path
 [[images/vfs_read.png]]
 
+The read path serves two primary functions:  
+1. Large reads are split into smaller batched reads.
+2. Modifies small read requests to read-ahead more bytes than requested. After the read, the excess bytes are cached in-memory. Read-ahead buffers are cached by URI in an LRU policy.
+
 ### Write Path
 [[images/vfs_write.png]]
+
+The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing.
