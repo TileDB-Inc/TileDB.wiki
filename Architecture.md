@@ -70,3 +70,18 @@ The read path serves two primary functions:
 [[images/vfs_write.png]]
 
 The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing.
+
+### Posix
+TODO
+
+### Windows
+TODO
+
+### S3
+TODO
+
+### Azure
+TODO
+
+### GCS
+TODO
