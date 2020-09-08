@@ -66,7 +66,9 @@ The read path serves two primary functions:
 1. Large reads are split into smaller batched reads.
 2. Modifies small read requests to read-ahead more bytes than requested. After the read, the excess bytes are cached in-memory. Read-ahead buffers are cached by URI in an LRU policy.
 
+If reads are serviceable through the read-ahead cache, no request will be made to the backend.
+
 ### Write Path
 [[images/vfs_write.png]]
 
-The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing.
+The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing. Writes will invalidate the cached read-ahead buffers for the associated URIs.
