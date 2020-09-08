@@ -52,6 +52,7 @@ The `Array` class provides an in-memory representation of a single TileDB array.
 ## Storage Manager
 
 ## IO Path
+[[images/io_path.png]]
 
 ## Tile
 
