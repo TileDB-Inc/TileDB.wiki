@@ -56,3 +56,6 @@ The `Array` class provides an in-memory representation of a single TileDB array.
 ## Tile
 
 ## VFS
+
+[[images/vfs_read.png]]
+[[images/vfs_write.png]]
