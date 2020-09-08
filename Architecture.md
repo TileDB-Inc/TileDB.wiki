@@ -51,10 +51,21 @@ The `Array` class provides an in-memory representation of a single TileDB array.
 
 ## Storage Manager
 
-## IO Path
+## I/O Path
 [[images/io_path.png]]
 
-## Tile
+The above is a high-level flow diagram depicting the path of user I/O:   
+1. A user constructs a `Query` object that defines the type of I/O (read or write) and the subarray to operate on.  
+2. The `Query` object is submitted to the `StorageManager`.  
+3. The `StorageManager` invokes either a `Reader` or `Writer`, depending on the I/O type.  
+4. The `FilterPipeline` is unfilters data for reads and filters data for writes.  
+5. The `VFS` performs the I/O to the configured backend.  
+
+### Read Path
+TODO. 
+
+### Write Path
+TODO. 
 
 ## VFS
 
@@ -73,3 +84,7 @@ If reads are serviceable through the read-ahead cache, no request will be made t
 [[images/vfs_write.png]]
 
 The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing. Writes will invalidate the cached read-ahead buffers for the associated URIs.
+
+## Filter Pipeline
+
+## Tile
