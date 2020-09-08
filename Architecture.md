@@ -41,6 +41,12 @@ Python API: https://github.com/TileDB-Inc/TileDB-Py
 R API: https://github.com/TileDB-Inc/TileDB-R  
 Go API: https://github.com/TileDB-Inc/TileDB-Go
 
+## C API
+TODO
+
+## C++ API
+TODO
+
 ## Array
 [[images/array.png]]
 
