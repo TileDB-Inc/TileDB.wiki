@@ -41,16 +41,21 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 ## C API
 [[images/c_lib.png]]
-The C API is located in the core repository within the `tiledb/sm/c_api` directory. When TileDB is built, symbols from the C API implementation have public visibility. All other symbols built in the source, i.e. `tiledb/sm/*.cc`, have hidden visibility (except for the `tiledb/sm/cpp_api/*.cc`, more on that later). When TileDB is installed, the C API header files are packaged. All other headers in the source, i.e. `tiledb/sm/*.h`, are not packaged (except, again, the CPP API headers).  
+
+The C API is located in the core repository within the `tiledb/sm/c_api` directory. When TileDB is built, symbols from the C API implementation have public visibility. All other symbols built in the source, i.e. `tiledb/sm/*.cc`, have hidden visibility (except for the `tiledb/sm/cpp_api/*.cc`, more on that later). When TileDB is installed, the C API header files are packaged. All other headers in the source, i.e. `tiledb/sm/*.h`, are not packaged (except, again, the CPP API headers).
 
 [[images/c_classes.png]]
 
-
+The C API operates on instances of publicly defined structs (currently defined within `tiledb/sm/c_api/tiledb_struct_def.h`). Most of these struct definitions are simple wrappers around an instance of a private C++ `class`. The wrapped C++ classes are inaccessible to the end-user because the symbols are hidden. The end-user must operate on objects using the C functions defined in the installed headers.
 
 ## C++ API
 [[images/cpp_lib.png]]
 
+Similar to the C API, the C++ API symbols are exported in the TileDB library. The C++ API headers are also installed.
+
 [[images/cpp_classes.png]]
+
+Although the C++ API implementation has access to the hidden core source like the C API does, it does not directly access it. By convention, the entire C++ API implementation is implemented with the C API. Note that the C++ API interface exists in the `tiledb` namespace while the hidden, core source exists in the `tiledb::sm` namespace.
 
 ## Array
 [[images/array.png]]
