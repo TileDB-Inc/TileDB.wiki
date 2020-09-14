@@ -85,7 +85,16 @@ The above is a high-level flow diagram depicting the path of user I/O:
 5. The `VFS` performs the I/O to the configured backend.  
 
 ### Read Path
-TODO
+[[images/read_path.png]]
+
+At a high-level, the read path:  
+1) Finds all tiles that intersect the query.  
+2) Reads the coordinate data from dimension tiles.  
+3) Computes the coordinates that intersect the query.  
+4) Reads the attribute data from the attribute tiles.  
+5) Copies intersecting attribute data and their associated coordinates back to the user.  
+  
+Note that sparse reads rely on using the R-Tree of MBRs to compute tile overlap while dense reads do not. Also note that returning coordinate data to the user is optional for a dense read.
 
 [[images/incomplete_read.png]]
 
