@@ -86,7 +86,11 @@ The above is a high-level flow diagram depicting the path of user I/O:
 
 ### Read Path
 TODO
-TODO: Incomplete reads 
+
+[[images/incomplete_read.png]]
+
+TileDB reads directly user-provided buffers. It is possible that the entire read is too large for the user-provided buffers. When a user submits a query, it is their responsibility to check the query state. If the query is _incomplete_, the read was successful but could only store a portion of the entire read in their buffers. The user should process the results, and retry the query. The query's internal state will read the next portion of the read that can fit into the buffers.  
+Internally, when the `Reader` detects that a read of a given subarray range would overflow the user-provided buffers, it uses an instance of the `SubarrayPartitioner` class to partition the ranges into smaller subranges. The motivation is that subranges may be small enough to fit into the user-provided buffers. This loops until the ranges are sufficiently partitioned.
 
 ### Write Path
 TODO
