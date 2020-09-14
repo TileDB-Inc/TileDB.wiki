@@ -82,6 +82,7 @@ The above is a high-level flow diagram depicting the path of user I/O:
 
 ### Read Path
 TODO
+TODO: Incomplete reads 
 
 ### Write Path
 TODO
@@ -102,7 +103,7 @@ If reads are serviceable through the read-ahead cache, no request will be made t
 ### Write Path
 [[images/vfs_write.png]]
 
-The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing. Writes will invalidate the cached read-ahead buffers for the associated URIs.
+The write path directly passes the write request to the backend, deferring parallelization, write caching, and write flushing.
 
 ### S3
 TODO
