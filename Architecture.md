@@ -42,10 +42,14 @@ R API: https://github.com/TileDB-Inc/TileDB-R
 Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 ## C API
-TODO
+[[images/c_lib.png]]
+
+[[images/c_classes.png]]
 
 ## C++ API
-TODO
+[[images/cpp_lib.png]]
+
+[[images/cpp_classes.png]]
 
 ## Array
 [[images/array.png]]
