@@ -44,6 +44,8 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 ## C API
 [[images/c_lib.png]]
 
+The C API is located in the core repository within the `tiledb/sm/c_api` directory. When TileDB is built, symbols from the C API implementation have public visibility. All other symbols built in the source, i.e. `tiledb/sm/*.cc`, have hidden visibility (except for the `tiledb/sm/cpp_api/*.cc`, more on that later). When TileDB is installed, the C API header files are packaged. All other headers in the source, i.e. `tiledb/sm/*.h`, are not packaged (except, again, the CPP API headers).
+
 [[images/c_classes.png]]
 
 ## C++ API
