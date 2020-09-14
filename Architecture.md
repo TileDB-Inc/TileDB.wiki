@@ -31,9 +31,7 @@ This is a broad but non-exhaustive ownership graph of the major classes within t
 ## API
 [[images/API.png]]
 
-The lowest-level public interface into the TileDB library is through the C API. The symbols from the C++ source are not exported. All other APIs wrap the C API, including the C++ API.
-
-Both the C and C++ APIs are included in the core repository. All other APIs reside in their own repository. Everything in the core source (`tiledb/sm/*`) except for the `c_api` and `cpp_api` directories are inaccessible outside of the source itself.
+The lowest-level public interface into the TileDB library is through the C API. All other APIs wrap the C API, including the C++ API.
 
 C API: https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm/c_api  
 C++ API: https://github.com/TileDB-Inc/TileDB/tree/dev/tiledb/sm/cpp_api  
@@ -43,10 +41,11 @@ Go API: https://github.com/TileDB-Inc/TileDB-Go
 
 ## C API
 [[images/c_lib.png]]
-
-The C API is located in the core repository within the `tiledb/sm/c_api` directory. When TileDB is built, symbols from the C API implementation have public visibility. All other symbols built in the source, i.e. `tiledb/sm/*.cc`, have hidden visibility (except for the `tiledb/sm/cpp_api/*.cc`, more on that later). When TileDB is installed, the C API header files are packaged. All other headers in the source, i.e. `tiledb/sm/*.h`, are not packaged (except, again, the CPP API headers).
+The C API is located in the core repository within the `tiledb/sm/c_api` directory. When TileDB is built, symbols from the C API implementation have public visibility. All other symbols built in the source, i.e. `tiledb/sm/*.cc`, have hidden visibility (except for the `tiledb/sm/cpp_api/*.cc`, more on that later). When TileDB is installed, the C API header files are packaged. All other headers in the source, i.e. `tiledb/sm/*.h`, are not packaged (except, again, the CPP API headers).  
 
 [[images/c_classes.png]]
+
+
 
 ## C++ API
 [[images/cpp_lib.png]]
