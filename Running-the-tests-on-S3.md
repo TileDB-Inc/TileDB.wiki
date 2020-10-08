@@ -1,30 +1,30 @@
 ## Minio (local)
 
-Build with S3 enabled:
+Within the `TileDB` directory, create a `build` directory and move to it.  
+`$ mkdir build && cd build`
 
-`$ ../bootstrap --enable-s3 && make -j4`
+Build with S3 enabled:  
+`$ ../bootstrap --enable-verbose --enable-s3 && make -j4`
 
-In a separate terminal, start the minio server:
+If this is your first time running minio, you will need to install it. For OS X, you must have homebrew and Docker installed.  
+`$ source ../scripts/install-minio.sh`
 
-`$ MINIO_ACCESS_KEY=minio MINIO_SECRET_KEY=miniosecret minio server --address=127.0.0.1:9999 --config-dir /tmp/etc/minio /tmp/minio`
+Start the Minio server. It is important that this is run from the `TileDB/build` directory because the following script contains relative paths. For OS X, Docker must be running.  
+`$ source ../scripts/run-minio.sh`
 
-Then in your main terminal:
+Run the unit tests:  
+`make check`
 
-```
-$ export AWS_SECRET_ACCESS_KEY=miniosecret
-$ export AWS_ACCESS_KEY_ID=minio
-$ make check
-```
+Alternatively, you may wish to just run the `[s3]` tests to quickly verify connection with minio.  
+`make -C tiledb tiledb_unit && ./tiledb/test/tiledb_unit "[s3]"`
 
 ## AWS S3
 
 0. `cd TileDB/build`
-1. `../bootstrap --enable-s3 && make -j4`
+1. `../bootstrap --enable-verbose --enable-s3 && make -j4`
 2. `cmake -DTILEDB_TESTS_AWS_S3_CONFIG=ON .. && make -j4`
-3. `export AWS_SECRET_ACCESS_KEY=...`
-   `export AWS_ACCESS_KEY_ID=...`
-4. `make -j4 check`
+3. `make -j4 check`
 
-The only difference here is the second `cmake` step.
+The only difference here is the `cmake` step.
 
 **Note**: If any tests fail, the created buckets may not be removed. Remember to remove them manually after test failures.
