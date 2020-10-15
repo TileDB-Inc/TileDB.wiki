@@ -161,7 +161,7 @@ TODO
 
 For convenience, TileDB provides 3 high-level parallel routines: `parallel_sort`, `parallel_for`, and `parallel_for_2d`. Each of these routines operates on a single `ThreadPool` instance, determined by the caller.
 
-### `parallel_sort`
+### parallel_sort
 
 ```
 /**
@@ -181,10 +181,9 @@ void parallel_sort(
     ThreadPool* const tp, IterT begin, IterT end, const CmpT& cmp = CmpT());
 ```
 
-### `parallel_for`
-
 TODO
 
+### parallel_for
 
 ```
 /**
@@ -206,7 +205,7 @@ std::vector<Status> parallel_for(
 TODO
 
 
-### `parallel_for_2d`
+### parallel_for_2d
 
 ```
 /**
