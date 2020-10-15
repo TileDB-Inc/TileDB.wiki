@@ -153,10 +153,86 @@ The `ThreadPool` class was designed to the following:
 - Allow for recursive usage of a single `ThreadPool` instance within its own tasks.
 - Allow for arbitrary, recursive nesting among different `ThreadPool` instances.
 
+TODO
+
 ### 
 
 ## Parallel Routines
 
+For convenience, TileDB provides 3 high-level parallel routines: `parallel_sort`, `parallel_for`, and `parallel_for_2d`. Each of these routines operates on a single `ThreadPool` instance, determined by the caller.
+
+### `parallel_sort`
+
+```
+/**
+ * Sort the given iterator range, possibly in parallel.
+ *
+ * @tparam IterT Iterator type
+ * @tparam CmpT Comparator type
+ * @param tp The threadpool to use.
+ * @param begin Beginning of range to sort (inclusive).
+ * @param end End of range to sort (exclusive).
+ * @param cmp Comparator.
+ */
+template <
+    typename IterT,
+    typename CmpT = std::less<typename std::iterator_traits<IterT>::value_type>>
+void parallel_sort(
+    ThreadPool* const tp, IterT begin, IterT end, const CmpT& cmp = CmpT());
+```
+
+### `parallel_for`
+
 TODO
+
+
+```
+/**
+ * Call the given function on each element in the given iterator range.
+ *
+ * @tparam IterT Iterator type
+ * @tparam FuncT Function type (returning Status).
+ * @param tp The threadpool to use.
+ * @param begin Beginning of range (inclusive).
+ * @param end End of range (exclusive).
+ * @param F Function to call on each item
+ * @return Vector of Status objects, one for each function invocation.
+ */
+template <typename FuncT>
+std::vector<Status> parallel_for(
+    ThreadPool* const tp, uint64_t begin, uint64_t end, const FuncT& F);
+```
+
+TODO
+
+
+### `parallel_for_2d`
+
+```
+/**
+ * Call the given function on every pair (i, j) in the given i and j ranges,
+ * possibly in parallel.
+ *
+ * @tparam FuncT Function type (returning Status).
+ * @param tp The threadpool to use.
+ * @param i0 Inclusive start of outer (rows) range.
+ * @param i1 Exclusive end of outer range.
+ * @param j0 Inclusive start of inner (cols) range.
+ * @param j1 Exclusive end of inner range.
+ * @param F Function to call on each (i, j) pair.
+ * @return Vector of Status objects, one for each function invocation.
+ */
+template <typename FuncT>
+std::vector<Status> parallel_for_2d(
+    ThreadPool* const tp,
+    uint64_t i0,
+    uint64_t i1,
+    uint64_t j0,
+    uint64_t j1,
+    const FuncT& F);
+```
+
+TODO
+
 
 [[images/todo.png]]
