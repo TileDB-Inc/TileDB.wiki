@@ -161,10 +161,9 @@ TODO
 
 ## Parallel Routines
 
-For convenience, TileDB provides 3 high-level parallel routines: `parallel_sort`, `parallel_for`, and `parallel_for_2d`. Each of these routines operates on a single `ThreadPool` instance, determined by the caller.
+For convenience, TileDB provides 3 high-level parallel routines: `parallel_sort`, `parallel_for`, and `parallel_for_2d`. Each of these routines operates on a single `ThreadPool` instance, determined by the caller. All routines block until complete.
 
 ### parallel_sort
-
 ```
 /**
  * Sort the given iterator range, possibly in parallel.
@@ -215,7 +214,6 @@ parallel_sort(&tp, my_strings.begin(), my_strings.end());
 The second template type, `CmpT` may be given for custom data types or to use an alternative comparator for built-in types (e.g. `std::greater`).
 
 ### parallel_for
-
 ```
 /**
  * Call the given function on each element in the given iterator range.
@@ -233,11 +231,28 @@ std::vector<Status> parallel_for(
     ThreadPool* const tp, uint64_t begin, uint64_t end, const FuncT& F);
 ```
 
-TODO
+The `parallel_for` routine exists for executing a traditional for-loop where each iteration may execute concurrently and out-of-order. The work routine for each iteration must be thread safe.
+
+The following example demonstrates how this routine may be used to create+write+close three files in parallel.
+```
+std::vector<std::string> file_names = {
+  "a.txt",
+  "b.txt",
+  "c.txt"
+};
+
+ThreadPool tp;
+tp.init(4);
+parallel_for(&tp, file_names.begin(), file_names.end(), [&](uint64_t i) {
+  const std::string& file_name = file_names[i];
+  create_file(file_name);
+  write_file(file_name);
+  close_file(file_name);
+});
+```
 
 
 ### parallel_for_2d
-
 ```
 /**
  * Call the given function on every pair (i, j) in the given i and j ranges,
