@@ -7,6 +7,21 @@ The default concurrency level for each thread pool can be modified with the foll
   
 We use the term "concurrency level" so that we have the flexibility to adjust the number of allocated software threads in our thread pool implementation independent of the user configuration. At the time of writing, a concurrency level of `N` allocates `N-1` software threads.
 
-## Threadpool Architecture
+## Thread Pool Usage
+
+TODO
+
+## Thread Pool Architecture
+The `ThreadPool` class was designed to the following:
+- Prefer throughput to latency.
+- Optimize for synchronous queue-and-wait usage.
+- Allow for recursive usage of a single `ThreadPool` instance within its own tasks.
+- Allow for arbitrary, recursive nesting among different `ThreadPool` instances.
+
+TODO
+
+## Parallel Routines
+
+TODO
 
 [[images/todo.png]]
