@@ -155,7 +155,7 @@ The `ThreadPool` class was designed to the following:
 - Allow for recursive usage of a single `ThreadPool` instance within its own tasks.
 - Allow for arbitrary, recursive nesting among different `ThreadPool` instances.
 
-TODO
+[[images/todo.png]]
 
 ### 
 
@@ -231,7 +231,7 @@ std::vector<Status> parallel_for(
     ThreadPool* const tp, uint64_t begin, uint64_t end, const FuncT& F);
 ```
 
-The `parallel_for` routine exists for executing a traditional for-loop where each iteration may execute concurrently and out-of-order. The work routine for each iteration must be thread safe.
+The `parallel_for` routine exists for executing a traditional for-loop where each iteration may execute concurrently and out-of-order. The work routine for each iteration must be thread safe. To maximize CPU utilization by minimizing context switching among threads, the routine may partition the work into a number of tasks smaller than the total number of iterations.
 
 The following example demonstrates how this routine may be used to create+write+close three files in parallel.
 ```
@@ -243,7 +243,7 @@ std::vector<std::string> file_names = {
 
 ThreadPool tp;
 tp.init(4);
-parallel_for(&tp, file_names.begin(), file_names.end(), [&](uint64_t i) {
+parallel_for(&tp, 0, file_names.size(), [&](uint64_t i) {
   const std::string& file_name = file_names[i];
   create_file(file_name);
   write_file(file_name);
@@ -277,7 +277,4 @@ std::vector<Status> parallel_for_2d(
     const FuncT& F);
 ```
 
-TODO
-
-
-[[images/todo.png]]
+The `parallel_for_2d` is similar to `parallel_for`, except that it operates on a pair of `uint64_t` indexes rather than on an iterator. To maximize CPU utilization by minimizing context switching among threads, the routine may partition the work into a number of tasks smaller than the total number of iterations.
