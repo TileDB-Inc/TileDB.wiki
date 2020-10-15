@@ -277,4 +277,28 @@ std::vector<Status> parallel_for_2d(
     const FuncT& F);
 ```
 
-The `parallel_for_2d` is similar to `parallel_for`, except that it operates on a pair of `uint64_t` indexes rather than on an iterator. To maximize CPU utilization by minimizing context switching among threads, the routine may partition the work into a number of tasks smaller than the total number of iterations.
+The `parallel_for_2d` is similar to `parallel_for`, except that it operates on two sets of index ranges. To maximize CPU utilization by minimizing context switching among threads, the routine may partition the work into a number of tasks smaller than the total number of iterations.
+
+The following demonstrates how the routine may be used to generate all 2-element permutations from a single vector.
+```
+std::vector<std::string> elements = {
+  "a",
+  "b",
+  "c",
+  "d",
+  "e"
+};
+
+std::vector<std::string> permutations;
+std::mutex permutations_lock;
+
+ThreadPool tp;
+tp.init(4);
+parallel_for(&tp, 0, elements.size(), 0, elements.size(), [&](uint64_t i, uint64_t j) {
+  if (i != j) {
+    permutations_lock.lock();
+    permutations.emplace_back(elements[i] + elements[j]);
+    permutations_lock.unlock();
+  }
+});
+```
