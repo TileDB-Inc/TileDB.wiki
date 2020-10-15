@@ -111,6 +111,41 @@ The above is valid for any non-zero concurrency level. If you're familiar with n
 
 ### Recursive Usage (Multiple Instances)
 
+The `ThreadPool` supports arbitrary recursive usage among multiple thread pool instances. This is important because the programmer does not need to worry about how the tasks on the _compute thread pool_ and _IO thread pool_ are nested. 
+
+The following example illustrates arbitrary recursive usage. The code snippet does the following:
+- The calling thread creates two thread pools with a concurrency level of 2.
+- Tasks #1 - Task #5 are executed recursively among the two thread pool instances.
+
+```
+void foo() {
+  ThreadPool tp_a;
+  ThreadPool tp_b;
+  tp_a.init(2);
+  tp_b.init(2);
+
+  bool done = false;
+  ThreadPool::Task task_1 = tp_a.execute([&]() {
+    ThreadPool::Task task_2 = tp_b.execute([&]() {
+      ThreadPool::Task task_3 = tp_a.execute([&]() {
+        ThreadPool::Task task_4 = tp_b.execute([&]() {
+          ThreadPool::Task task_5 = tp_a.execute([&]() {
+            done = true;
+          });
+          tp_a.wait_all(task_4);
+        });
+        tp_b.wait_all(task_4);
+      });
+      tp_a.wait_all(task_3);
+    });
+    tp_b.wait_all(task_2);
+  });
+  tp_a.wait_all(task_1);
+
+  assert(done == true);
+}
+```
+
 ## Thread Pool Architecture
 The `ThreadPool` class was designed to the following:
 - Prefer throughput to latency.
