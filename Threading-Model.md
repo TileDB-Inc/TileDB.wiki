@@ -181,7 +181,36 @@ void parallel_sort(
     ThreadPool* const tp, IterT begin, IterT end, const CmpT& cmp = CmpT());
 ```
 
-TODO
+The `parallel_sort` routine implements a semi-parallel variant of a traditional quick sort. The in-code documentation provides the following high-level overview of algorithm:
+
+```
+// Sort the range using a quicksort. The algorithm is:
+// 1. Pick a pivot value in the range.
+// 2. Re-order the range so that all values less than the
+//    pivot value are ordered left of the pivot's index.
+// 3. Recursively invoke step 1.
+//
+// To parallelize the algorithm, step #3 is modified to execute
+// the recursion on the thread pool.
+```
+
+Despite the verbose templating in the interface, using this routine is relatively simple if a template specialization of `T` exists for the default `std::less` comparator.
+
+For example, the following snippet sorts an `std::vector<std::string>`:
+```
+std::vector<std::string> my_strings = {
+  "b",
+  "d",
+  "c",
+  "a"
+};
+
+ThreadPool tp;
+tp.init(4);
+parallel_sort(&tp, my_strings.begin(), my_strings.end());
+```
+
+The second template type, `CmpT` may be given for custom data types or to use an alternative comparator for built-in types (e.g. `std::greater`).
 
 ### parallel_for
 
