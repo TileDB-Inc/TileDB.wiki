@@ -41,7 +41,7 @@ void foo() {
 }
 ```
 
-The above snippet is valid for any concurrency level >= 1. By initializing the thread pool with a concurrency level of 2, the thread pool allows for _up to_ two tasks may execute concurrently. 
+The above snippet is valid for any non-zero concurrency level. By initializing the thread pool with a concurrency level of 2, the thread pool allows for _up to_ two tasks may execute concurrently. 
 
 ### Asynchronous Usage
 
@@ -75,14 +75,50 @@ void foo() {
 }
 ```
 
+### Recursive Usage (Single Instance)
+
+The `ThreadPool` supports arbitrary recursive usage. We use the term "arbitrary" to indicate that the programmer does not need to worry about dead-lock if the total number of scheduled tasks exceeds the concurrency level. 
+
+The following example illustrates arbitrary recursive usage. The code snippet does the following:
+- The calling thread creates a thread pool with a concurrency level of 2.
+- The calling thread executes Task #1 and waits.
+- Task #1 executes Task #2 and waits.
+- Task #2 executes Task #3 and waits.
+- Task #3 executes.
+
+```
+void foo() {
+  ThreadPool tp;
+  tp.init(2);
+
+  bool done = false;
+  ThreadPool::Task task_1 = tp.execute([&]() {
+    ThreadPool::Task task_2 = tp.execute([&]() {
+      ThreadPool::Task task_3 = tp.execute([&]() {
+        done = true;
+      });
+      tp.wait_all(task_3);
+    });
+    tp.wait_all(task_2);
+  });
+  tp.wait_all(task_1);
+
+  assert(done == true);
+}
+```
+
+The above is valid for any non-zero concurrency level. If you're familiar with non-recursive thread pools, you may expect dead-lock when executing the third task. If a non-recursive thread pool has two threads, tasks #1 and task #2 would be idle-waiting so there would not be a thread available to execute task #3. In our thread pool implementation, tasks executing within `tp` that execute another, inner-task on `tp` will break this deadlock by invoking the inner-task directly.
+
+### Recursive Usage (Multiple Instances)
+
 ## Thread Pool Architecture
 The `ThreadPool` class was designed to the following:
 - Prefer throughput to latency.
-- Optimize for synchronous queue-and-wait usage.
+- Optimize for synchronous execute-and-wait usage (see above).
 - Allow for recursive usage of a single `ThreadPool` instance within its own tasks.
 - Allow for arbitrary, recursive nesting among different `ThreadPool` instances.
 
-TODO
+### 
 
 ## Parallel Routines
 
