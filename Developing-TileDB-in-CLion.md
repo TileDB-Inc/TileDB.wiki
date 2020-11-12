@@ -39,7 +39,9 @@ Now you should be able to run and debug the unit tests within CLion.
 
 If the build configuration you're developing requires a specific build option (e.g. `TILEDB_S3` or `TILEDB_SERIALIZATION`) you may run into the issue that CLion does not pick up the corresponding preprocessor definitions. This means that portions of code with `#ifdef TILEDB_SERIALIZATION` will be marked as unreachable by CLion, even if you set the option `-DTILEDB_SERIALIZATION=ON` during configuration time. Code highlighting, syntax checking, etc. will be disabled in these regions.
 
-The current method to fix this is to manually define the corresponding definition on the toplevel `CMakeLists.txt` file. E.g. for serialization, edit `TileDB/CMakeLists.txt` and below the section with all of the `option(...)` lines, add the explicit definition:
+**Method 1**
+
+The method to fix this is to manually define the corresponding definition on the toplevel `CMakeLists.txt` file. E.g. for serialization, edit `TileDB/CMakeLists.txt` and below the section with all of the `option(...)` lines, add the explicit definition:
 
 ```
 # Don't commit this!
@@ -49,7 +51,20 @@ add_definitions(-DTILEDB_SERIALIZATION)
 
 Then reload the project in CLion with `Tools -> CMake -> Reset Cache and Reload Project`.
 
-**TODO:** Would love to have a better method for this.
+**Method 2** 
+
+A second method can be used in case that the build configuration you're developing requires a specific build option (e.g. `TILEDB_S3` or `TILEDB_SERIALIZATION`). It will require though some manual steps, but it will save you from modifying toplevel `CMakeLists.txt` file.
+
+1. Create a directory for your build. `mkdir build`
+2. Jump into the directory you just created `cd build`
+3. Run the bootstrap script to create a superbuild of the project `../bootstrap .. && make -j4`. This will install all the external packages
+4. Create a debug profile `File -> Settings -> Build, Execution, Deployment -> Cmake` and point the `Build directory` to your `build` directory
+5. In the `CMake Options` placeholder you can now insert `-DCMAKE_BUILD_TYPE=Debug` reassuring that you will be in `Debug` mode and any other options that you might need e.g `-DTILEDB_SERIALIZATION=ON` accompanied with `-DTILEDB_CMAKE_IDE=ON` needed for Code highlighting, syntax checking, etc..
+6. Let the Cmake build again the project
+7. Portions of code with `#ifdef TILEDB_SERIALIZATION` should now be reachable.
+
+You can reload the project in CLion with `Tools -> CMake -> Reset Cache and Reload Project`, but this step is optional and only for making sure that indeed works as it should.
+
 
 ## Remote development
 
