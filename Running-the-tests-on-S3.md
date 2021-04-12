@@ -6,10 +6,10 @@ Within the `TileDB` directory, create a `build` directory and move to it.
 Build with S3 enabled:  
 `$ ../bootstrap --enable-verbose --enable-s3 && make -j4`
 
-If this is your first time running minio, you will need to install it. For OS X, you must have homebrew and Docker installed.  
+If this is your first time running minio, you will need to install it. For OS X, you must have homebrew installed.  
 `$ source ../scripts/install-minio.sh`
 
-Start the Minio server. It is important that this is run from the `TileDB/build` directory because the following script contains relative paths. For OS X, Docker must be running.  
+Start the Minio server. It is important that this is run from the `TileDB/build` directory because the following script contains relative paths.  
 `$ source ../scripts/run-minio.sh`
 
 Run the unit tests:  
