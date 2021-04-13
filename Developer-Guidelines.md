@@ -5,6 +5,17 @@ TODO
 
 All changes in a PR must be formatted with `clang-format` version 5.0.x. If your changes violate this formatting, the CI checks will fail. 
 
+If you are a frequent contributor, consider adding the following `.git/hooks/pre-commit` to automatically format your C++ source when you make a commit:
+```
+#!/bin/sh
+
+# Run an inline `clang-format` on all staged .h/.cc files, ignoring deleted files.
+git diff --name-only --cached --diff-filter=d | grep -E '(\.h|\.cc)' | xargs clang-format -i
+
+# Re-stage all of the files modified by `clang-format`.
+git diff --name-only --cached --diff-filter=d | xargs git add
+``` 
+
 ## Pull Request Annotations
 
 When a pull request is opened or updated, a _Github Action_ will scan your pull request's description for two reserved keywords: `TYPE:` and `DESC:`. Each keyword must start on a new line. These annotations are used to build release notes. Your pull request will fail the CI checks if these are missing or ill-formatted. Here is an example pull request description:
@@ -59,4 +70,6 @@ Each C++ API has a complementary preprocessor macro that tags the usage of the A
 #define tdb_make_shared(T, ...)
 ```
 
-##
+## C++ Style Guide / Best Practices
+
+TODO
