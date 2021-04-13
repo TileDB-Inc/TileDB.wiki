@@ -3,23 +3,25 @@ TODO
 
 ## Pull Request Annotations
 
-When a pull request is opened or updated, a _Github Action_ scans the pull request description for reserved keywords. Each pull request must contain the following annotations, one per line:
-`TYPE:`
-`DESC:`
+When a pull request is opened or updated, a _Github Action_ will scan your pull request's description for two reserved keywords: `TYPE:` and `DESC:`. Each keyword must start on a new line. These annotations are used to build release notes. Your pull request will fail the CI checks if these are missing or ill-formatted. Here is an example pull request description:
+```
+This patch fixes a use-after-free on variable `x` in the `Foo::bar()` API. This path is executed when a read request exceeds 10TB.
 
-The `TYPE:` and `DESC:` keywords are used by the action to modify the `HISTORY.md`. The action will add a new commit to your pull request. If you wish you skip this behavior (for example, a trivial change that we do not want to document in our release notes), you may use `NO_HISTORY` as the `TYPE:`.
+---
 
-To make this easier, we recommend setting the following git commit template:
+TYPE: BUG
+DESC: Fix use-after-free on `x` in `Foo::bar()`. 
 ```
 
+If you are a frequent contributor, we recommend configuring your development environment to use the following git commit template. If you open a pull request with a single commit, the PR description will auto-populate with your commit message. Instructions for setting a git commit template can be found [here](https://stackoverflow.com/questions/21998728/how-to-specify-a-git-commit-message-template-for-a-repository-in-a-file-at-a-rel).
+```
+<long description of your pull request>
 
 ---
 
 TYPE: FEATURE | BUG | IMPROVEMENT | DEPRECATION | C_API | CPP_API | BREAKING_BEHAVIOR | BREAKING_API | FORMAT
-DESC:
+DESC: <short description of your pull request>
 ```
-
-Instructions for setting a git commit template can be found here: https://stackoverflow.com/questions/21998728/how-to-specify-a-git-commit-message-template-for-a-repository-in-a-file-at-a-rel
 
 ## Dynamic Memory API
 TileDB has an external API to enable heap memory profiling. The heap profiler relies on developers to use an internal API instead of the standard C/C++ dynamic memory APIs. For example: developers must use `tdb_malloc` instead of `malloc`. A pre-checkin script performs static analysis to detect violations (in other words: expect a pre-checkin check to fail if you use `malloc` in your pull request).
