@@ -1,6 +1,10 @@
 # Introduction
 TODO
 
+## Formatting
+
+All changes in a PR must be formatted with `clang-format` version 5.0.x. If your changes violate this formatting, the CI checks will fail. 
+
 ## Pull Request Annotations
 
 When a pull request is opened or updated, a _Github Action_ will scan your pull request's description for two reserved keywords: `TYPE:` and `DESC:`. Each keyword must start on a new line. These annotations are used to build release notes. Your pull request will fail the CI checks if these are missing or ill-formatted. Here is an example pull request description:
@@ -54,3 +58,5 @@ Each C++ API has a complementary preprocessor macro that tags the usage of the A
 
 #define tdb_make_shared(T, ...)
 ```
+
+##
