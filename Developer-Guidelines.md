@@ -38,6 +38,12 @@ TYPE: FEATURE | BUG | IMPROVEMENT | DEPRECATION | C_API | CPP_API | BREAKING_BEH
 DESC: <short description of your pull request>
 ```
 
+## Branch Naming
+When pushing to the repository, name your branches with a prefix that is likely unique to your name or username. For example, `jpm/fix-segfault` if your initials are `jpm`. 
+
+## Pull Request Best Practices
+
+
 ## Dynamic Memory API
 TileDB has an external API to enable heap memory profiling. The heap profiler relies on developers to use an internal API instead of the standard C/C++ dynamic memory APIs. For example: developers must use `tdb_malloc` instead of `malloc`. A pre-checkin script performs static analysis to detect violations (in other words: expect a pre-checkin check to fail if you use `malloc` in your pull request).
 
