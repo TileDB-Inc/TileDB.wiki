@@ -75,7 +75,3 @@ Each C++ API has a complementary preprocessor macro that tags the usage of the A
 
 #define tdb_make_shared(T, ...)
 ```
-
-## C++ Style Guide / Best Practices
-
-TODO
