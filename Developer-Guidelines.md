@@ -3,7 +3,7 @@ Welcome! This page contains development guidelines specific to the `TileDB` code
 
 ## Formatting
 
-All changes in a PR must be formatted with `clang-format` version 5.0.x. If your changes violate this formatting, the CI checks will fail. 
+All changes in a PR must be formatted with `clang-format` version 9.0.x. If your changes violate this formatting, the CI checks will fail. 
 
 If you are a frequent contributor, consider adding the following `.git/hooks/pre-commit` to automatically format your C++ source when you make a commit:
 ```
