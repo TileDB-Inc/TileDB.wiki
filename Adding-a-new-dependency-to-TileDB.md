@@ -8,4 +8,4 @@ There are several steps to adding a new dependency to TileDB. Most of the comple
 1. Link to the dependency by adding `<Dep>::<Dep>` to the `target_link_libraries(TILEDB_CORE_OBJECTS_ILIB ...)` command in `tiledb/CMakeLists.txt`.
 1. Add a call to `append_dep_lib(<Dep>::<Dep>)` next to the other calls to `append_dep_lib` in `tiledb/CMakeLists.txt`. This is required to support transitive linking against the dependency for static TileDB when using `target_link_libraries(tgt TileDB::tiledb_static)`.
 
-Dependencies built by external projects should be built as static libraries whenever possible.
+Dependencies built by external projects must be statically linkable. Any exceptions should be discussed in advance with justifications and team approval.
