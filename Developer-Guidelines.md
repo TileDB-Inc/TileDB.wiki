@@ -16,6 +16,27 @@ git diff --name-only --cached --diff-filter=d | grep -E '(\.h|\.cc)' | xargs cla
 git diff --name-only --cached --diff-filter=d | xargs git add
 ``` 
 
+## Testing
+
+There are several types of tests in the TileDB codebase. The main integration and legacy unit tests are located in `test/src`. Newer object library unit tests are located in a `test` subdirectory at the unit level.
+
+To run all tests, before submitting a pull request:
+```
+make check
+```
+
+To build/run only an individual unit test (targets are created at the superbuild level, so cd to root of build tree):
+```
+make unit_array_schema
+./tiledb/sm/array_schema/unit_array_schema
+```
+
+To run a subset of integration tests for quicker cycles during development, or with test tag selection, use the `tiledb_unit` target and binary. For example, from the `tiledb` subdirectory in the build tree, the following command will run only tests matching the `[empty]` tag (in the catch2 test description) and will exclude tests matching `[gcs]`, `[s3]`, and `[azure]`, while only using the native (local) filesystem backend for vfs::
+```
+make tiledb_unit
+./test/tiledb_unit -v normal --vfs=native "~[gcs]" "~[s3]" "~[azure]" "[empty]"
+```
+
 ## Pull Request Annotations
 
 When a pull request is opened or updated, a _Github Action_ will scan your pull request's description for two reserved keywords: `TYPE:` and `DESC:`. Each keyword must start on a new line. These annotations are used to build release notes. Your pull request will fail the CI checks if these are missing or ill-formatted. Here is an example pull request description:
