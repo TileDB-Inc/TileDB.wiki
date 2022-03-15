@@ -1,5 +1,8 @@
 ## Overview
-TileDB allocates two thread pools per context: a _compute thread pool_ and an _IO thread pool_. As the names suggest, the _compute thread pool_ is used for executing compute-bound tasks while the _IO thread pool_ is used for executing IO-bound tasks. By default, each thread pool has a _concurrency level_ equal to the number of hardware threads. For example: on a system with 12 hardware threads, both thread pools will have a _concurrency level_ of 12.  
+
+TileDB manages parallel execution through the use of static thread pools.
+
+TileDB allocates two thread pools per context: a _compute thread pool_ and an _IO thread pool_. As the names suggest, the _compute thread pool_ is used for executing compute-bound tasks while the _IO thread pool_ is used for executing IO-bound tasks. By default, each thread pool has a _concurrency level_ equal to the number of hardware threads. For example: on a system with 12 hardware threads, both thread pools would have a _concurrency level_ of 12.  
 
 The motivation for this configuration is to ensure that each hardware thread has one TileDB software thread with CPU-heavy work. We keep the TileDB software threads for IO-bound tasks in their own thread pool so that the programmer does not need to worry about overloading a single shared thread pool with IO-bound tasks that may block pending CPU-bound tasks from performing useful work while the scheduled IO-bound tasks are idle-waiting.
 
@@ -7,18 +10,32 @@ The default concurrency level for each thread pool can be modified with the foll
 `"sm.compute_concurrency_level"`  
 `"sm.io_concurrency_level"`  
   
-We use the term "concurrency level" so that we have the flexibility to adjust the number of allocated software threads in our thread pool implementation independent of the user configuration. At the time of writing, a concurrency level of `N` allocates `N-1` software threads.
+We use the term "concurrency level" so that we have the flexibility to adjust the number of allocated software threads in our thread pool implementation independent of the user configuration. As of TileDB 2.9, a concurrency level of `N` allocates `N` software threads.
 
 ## Thread Pool Usage
 
-### Synchronous Usage
+### Launching a Task
 
-The following example illustrates typical synchronous usage. The code snippet does the following:
+Tasks are launched on the thread pool using `async()` or (equivalently) `execute()`.  The prototypes for `async` and `execute` are:
+
+```c++
+  template <class Fn, class... Args>
+  ThreadPool::Task ThreadPool::async(Fn&& f, Args&&... args);
+
+  template <class Fn, class... Args>
+  ThreadPool::Task ThreadPool::execute(Fn&& f, Args&&... args);
+```
+
+The  interface is similar to `std::async()` -- one can pass a function to be executed, along with its argument.  The return type is a `ThreadPool::Task`, which is currently aliased to `std::future<Status>`.  Although one can invoke `wait()` or `get()` on such a future, it is strongly recommended that `ThreadPool::wait_all()` be used instead.  (`future::wait()` and `future::get()` are blocking calls whose use can lead to starvation deadlock if they are invoked by thread pool threads -- `ThreadPool::wait_all()` will not deadlock -- this is discussed in more detail below.)
+
+### Bulk Synchronous Usage
+
+The following example illustrates typical bulk synchronous usage. The code snippet does the following:
 - The calling thread creates a thread pool with a concurrency level of 2. 
 - The calling thread executes two tasks on the thread pool.
 - The calling thread _synchronously_ waits for both tasks to complete.
 
-```
+```c++
 void foo() {
   ThreadPool tp;
   tp.init(2);
@@ -43,7 +60,7 @@ void foo() {
 }
 ```
 
-The above snippet is valid for any non-zero concurrency level. By initializing the thread pool with a concurrency level of 2, the thread pool allows for _up to_ two tasks may execute concurrently. 
+The above snippet is valid for any non-zero concurrency level. By initializing the thread pool with a concurrency level of 2, the thread pool allows for _up to_ two tasks to execute concurrently. 
 
 ### Asynchronous Usage
 
@@ -52,7 +69,7 @@ The following example illustrates typical asynchronous usage. The code snippet d
 - The calling thread executes two tasks on the thread pool, where each task asynchronously invokes a callback `bar`.
 - The calling thread does not wait for the tasks to complete. Instead, the completed state is reached when the last callback is executed.
 
-```
+```c++
 std::atomic<int> g_my_int;
 
 void bar(int my_int) {
@@ -77,9 +94,13 @@ void foo() {
 }
 ```
 
+Note that in the implementation of `ThreadPool`, the threads comprising the thread pool are spawned in the constructor and joined in the destructor.  Thus, the destructor will block while waiting for its threads to join.  In the example above, this could happen if the `tp` goes out of scope before the tasks have completed.
+
 ### Recursive Usage (Single Instance)
 
-The `ThreadPool` supports arbitrary recursive usage. We use the term "arbitrary" to indicate that the programmer does not need to worry about dead-lock if the total number of scheduled tasks exceeds the concurrency level. 
+When used under prescribed conditions, the `ThreadPool` supports arbitrary recursive usage. We use the term "arbitrary" to indicate that the programmer does not need to worry about deadlock if the total number of scheduled tasks exceeds the concurrency level. By "prescribed conditions" we mean that 
+- Thread pool threads do not make any blocking calls (in particular, that they do not make any calls to futures from the same thread pool)
+- Results from thread pool tasks are waited on using `ThreadPool::wait_all()`
 
 The following example illustrates arbitrary recursive usage. The code snippet does the following:
 - The calling thread creates a thread pool with a concurrency level of 2.
@@ -88,38 +109,41 @@ The following example illustrates arbitrary recursive usage. The code snippet do
 - Task #2 executes Task #3 and waits.
 - Task #3 executes.
 
-```
+```c++
 void foo() {
   ThreadPool tp;
   tp.init(2);
 
   bool done = false;
-  ThreadPool::Task task_1 = tp.execute([&]() {
-    ThreadPool::Task task_2 = tp.execute([&]() {
-      ThreadPool::Task task_3 = tp.execute([&]() {
+  std::vector<ThreadPool::Task> task_1;
+  task_1.emplace_back(tp.execute([&]() {
+    std::vector<ThreadPool::Task> task_2;
+    task_2.emplace_back(tp.execute([&]() {
+      std::vector<ThreadPool::Task> task_3;
+      task_3.emplace_back(tp.execute([&]() {
         done = true;
-      });
+      }));
       tp.wait_all(task_3);
-    });
+    }));
     tp.wait_all(task_2);
-  });
+  }));
   tp.wait_all(task_1);
 
   assert(done == true);
 }
 ```
 
-The above is valid for any non-zero concurrency level. If you're familiar with non-recursive thread pools, you may expect dead-lock when executing the third task. If a non-recursive thread pool has two threads, tasks #1 and task #2 would be idle-waiting so there would not be a thread available to execute task #3. In our thread pool implementation, tasks executing within `tp` that execute another, inner-task on `tp` will break this deadlock by invoking the inner-task directly.
+It is important to note the use of `ThreadPool::wait_all` in this example.  If we had instead called `wait()` or `get()` on the tasks returned by `execute()`, the example would likely deadlock because two threads could be blocking on `wait()` or `get()`, leaving no threads to actually make progress to complete those tasks.  In contract, the implementation of `ThreadPool::wait_all` will make progress on outstanding tasks rather than blocking, thereby preventing deadlock.
 
 ### Recursive Usage (Multiple Instances)
 
-The `ThreadPool` supports arbitrary recursive usage among multiple thread pool instances. This is important because the programmer does not need to worry about how the tasks on the _compute thread pool_ and _IO thread pool_ are nested. 
+In the same way, `ThreadPool` allows arbitrary recursive usage among multiple thread pool instances. This is important because the programmer does not need to worry about how the tasks on the _compute thread pool_ and _IO thread pool_ are nested. 
 
 The following example illustrates arbitrary recursive usage. The code snippet does the following:
 - The calling thread creates two thread pools with a concurrency level of 2.
 - Tasks #1 - Task #5 are executed recursively among the two thread pool instances.
 
-```
+```c++
 void foo() {
   ThreadPool tp_a;
   ThreadPool tp_b;
@@ -127,44 +151,40 @@ void foo() {
   tp_b.init(2);
 
   bool done = false;
-  ThreadPool::Task task_1 = tp_a.execute([&]() {
-    ThreadPool::Task task_2 = tp_b.execute([&]() {
-      ThreadPool::Task task_3 = tp_a.execute([&]() {
-        ThreadPool::Task task_4 = tp_b.execute([&]() {
-          ThreadPool::Task task_5 = tp_a.execute([&]() {
+  std::vector<ThreadPool::Task> task_1;
+  task_1.emplace_back(tp_a.execute([&]() {
+    std::vector<ThreadPool::Task> task_2;
+    task_2.emplace_back(tp_b.execute([&]() {
+      std::vector<ThreadPool::Task> task_3;
+      task_3.emplace_back(tp_a.execute([&]() {
+        std::vector<ThreadPool::Task> task_4;
+        task_4.emplace_back(tp_b.execute([&]() {
+          std::vector<ThreadPool::Task> task_5;
+          task_5.emplace_back(tp_a.execute([&]() {
             done = true;
-          });
+          }));
           tp_a.wait_all(task_4);
-        });
+        }));
         tp_b.wait_all(task_4);
-      });
+      }));
       tp_a.wait_all(task_3);
-    });
+    }));
     tp_b.wait_all(task_2);
-  });
+  }));
   tp_a.wait_all(task_1);
 
   assert(done == true);
 }
 ```
 
-## Thread Pool Architecture
-The `ThreadPool` class was designed to the following:
-- Prefer throughput to latency.
-- Optimize for synchronous execute-and-wait usage (see above).
-- Allow for recursive usage of a single `ThreadPool` instance within its own tasks.
-- Allow for arbitrary, recursive nesting among different `ThreadPool` instances.
-
-[[images/todo.png]]
-
-### 
 
 ## Parallel Routines
 
 For convenience, TileDB provides 3 high-level parallel routines: `parallel_sort`, `parallel_for`, and `parallel_for_2d`. Each of these routines operates on a single `ThreadPool` instance, determined by the caller. All routines block until complete.
 
 ### parallel_sort
-```
+
+```c++
 /**
  * Sort the given iterator range, possibly in parallel.
  *
@@ -184,7 +204,7 @@ void parallel_sort(
 
 The `parallel_sort` routine implements a semi-parallel variant of a traditional quick sort. The in-code documentation provides the following high-level overview of algorithm:
 
-```
+```c++
 // Sort the range using a quicksort. The algorithm is:
 // 1. Pick a pivot value in the range.
 // 2. Re-order the range so that all values less than the
@@ -198,7 +218,8 @@ The `parallel_sort` routine implements a semi-parallel variant of a traditional 
 Despite the verbose templating in the interface, using this routine is relatively simple if a template specialization of `T` exists for the default `std::less` comparator.
 
 For example, the following snippet sorts an `std::vector<std::string>`:
-```
+
+```c++
 std::vector<std::string> my_strings = {
   "b",
   "d",
@@ -214,7 +235,8 @@ parallel_sort(&tp, my_strings.begin(), my_strings.end());
 The second template type, `CmpT` may be given for custom data types or to use an alternative comparator for built-in types (e.g. `std::greater`).
 
 ### parallel_for
-```
+
+```c++
 /**
  * Call the given function on each element in the given iterator range.
  *
@@ -234,7 +256,8 @@ std::vector<Status> parallel_for(
 The `parallel_for` routine exists for executing a traditional for-loop where each iteration may execute concurrently and out-of-order. The work routine for each iteration must be thread safe. To maximize CPU utilization by minimizing context switching among threads, the routine may partition the work into a number of tasks smaller than the total number of iterations.
 
 The following example demonstrates how this routine may be used to create+write+close three files in parallel.
-```
+
+```c++
 std::vector<std::string> file_names = {
   "a.txt",
   "b.txt",
@@ -253,7 +276,8 @@ parallel_for(&tp, 0, file_names.size(), [&](uint64_t i) {
 
 
 ### parallel_for_2d
-```
+
+```c++
 /**
  * Call the given function on every pair (i, j) in the given i and j ranges,
  * possibly in parallel.
@@ -280,7 +304,8 @@ std::vector<Status> parallel_for_2d(
 The `parallel_for_2d` is similar to `parallel_for`, except that it operates on two sets of index ranges. To maximize CPU utilization by minimizing context switching among threads, the routine may partition the work into a number of tasks smaller than the total number of iterations.
 
 The following demonstrates how the routine may be used to generate all 2-element permutations from a single vector.
-```
+
+```c++
 std::vector<std::string> elements = {
   "a",
   "b",
