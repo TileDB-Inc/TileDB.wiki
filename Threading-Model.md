@@ -28,6 +28,7 @@ Tasks are launched on the thread pool using `async()` or (equivalently) `execute
 
 The  interface is similar to `std::async()` -- one can pass a function to be executed, along with its argument.  The return type is a `ThreadPool::Task`, which is currently aliased to `std::future<Status>`.  Although one can invoke `wait()` or `get()` on such a future, it is strongly recommended that `ThreadPool::wait_all()` be used instead.  (`future::wait()` and `future::get()` are blocking calls whose use can lead to starvation deadlock if they are invoked by thread pool threads -- `ThreadPool::wait_all()` will not deadlock -- this is discussed in more detail below.)
 
+
 ### Bulk Synchronous Usage
 
 The following example illustrates typical bulk synchronous usage. The code snippet does the following:
