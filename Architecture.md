@@ -2,6 +2,12 @@
 
 ## Reader walk-throughs
 
+### Part1 - Sparse unordered with duplicates reader
+
+In this walk-through, we discuss the high level flow of the sparse reader when unordered results are requested and duplicates are allowed. This is a very widespread use-case and can be very performant.
+
+Recording: https://drive.google.com/file/d/1XU52DMR7s82DwNcFRzIT9bKYHWIs_vGf
+
 # 2020 Overview
 [[images/overview.png]]
 
