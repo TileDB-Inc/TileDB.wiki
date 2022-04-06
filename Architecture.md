@@ -1,6 +1,7 @@
 # 2022 Reader Resources
 
 ## Reader walk-throughs
+_Disclaimer: the following code walk-throughs assume familiarity with the fundamentals of Tiledb Core as presented in Tiledb Embedded documentation: https://docs.tiledb.com/main/_
 
 ### Part1 - Sparse unordered with duplicates reader
 
