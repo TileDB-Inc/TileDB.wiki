@@ -22,8 +22,9 @@ Run an instrument profile trace and save the results to an output .trace file
 #### Xcode v13.0 and newer
 Note: for versions 13.0+, `instruments` is removed from the Command Line Tools and replaced with `xctrace`
 <br/>The .trace file will automatically be saved to the working directory
-<br/>`xctrace record --template '<Instrument>' --launch 'which_python' -- <executable>`
-<br/>Example: `xctrace record --template 'Time Profiler' --launch 'which_python' -- ./tools/ingestor -x krasnow.h5ad --corestats`
+<br/>`xctrace record --template '<Instrument>' --launch 'which python' -- <executable>`
+<br/>Example: `xctrace record --template 'Time Profiler' --launch 'which python' -- ./tools/ingestor -x krasnow.h5ad --corestats`
+<br/>Example: `xctrace record --template 'Time Profiler' --launch `which python` -- streamed_slice.py`
 
 
 ### Analyze Profile in Instruments
