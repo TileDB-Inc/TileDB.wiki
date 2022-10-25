@@ -24,7 +24,7 @@ Note: for versions 13.0+, `instruments` is removed from the Command Line Tools a
 <br/>The .trace file will automatically be saved to the working directory
 <br/>`xctrace record --template '<Instrument>' --launch 'which python' -- <executable>`
 <br/>Example: `xctrace record --template 'Time Profiler' --launch 'which python' -- ./tools/ingestor -x krasnow.h5ad --corestats`
-<br/>Example: `xctrace record --template 'Time Profiler' --launch `which python` -- streamed_slice.py`
+<br/>Example: `xctrace record --template 'Time Profiler' --launch 'which python' -- foo.py`
 
 
 ### Analyze Profile in Instruments
