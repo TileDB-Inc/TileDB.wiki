@@ -60,7 +60,7 @@ struct Domain {
 
 #### Generating New Classes
 
-After the specification has been updated new c++ classes must be generated.
+After the specification has been updated new c++ classes must be generated for posix and win32.
 
 You must use the capnp compile command to generate the new classes. 
 
@@ -68,7 +68,7 @@ You must use the capnp compile command to generate the new classes.
 
 If you have build the super build of tiledb you can find capnp located in `$BUILD_DIR/externals/install/bin/capnp`
 
-To run from the super build:
+To run from the super build with bash from the `tiledb/sm/serialization` directory:
 ```
 export BUILD_DIR=/path/to/tiledb_build
 PATH=${PATH}:$BUILD_DIR/externals/install/bin $BUILD_DIR/externals/install/bin/capnp compile -I $BUILD_DIR/externals/install/include -oc++ tiledb-rest.capnp
@@ -85,7 +85,7 @@ capnp compile -oc++ tiledb-rest.capnp
 
 #### Copying Generated Classes to TileDB
 
-The commands above will produce two files tiledb-rest.capnp.c++ and tiledb-rest.capnp.h which you must copy to `$TILDB_DIR/tiledb/sm/serialization/`
+The commands above will produce two files tiledb-rest.capnp.c++ and tiledb-rest.capnp.h which you must copy to `$TILDB_DIR/tiledb/sm/serialization/posix` and `$TILDB_DIR/tiledb/sm/serialization/win32` (respectively for the appropriate build environment).
 
 #### Updating the to/from_capnp functions
 
