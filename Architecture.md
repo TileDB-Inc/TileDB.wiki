@@ -22,7 +22,7 @@ This is a broad but non-exhaustive ownership graph of the major classes within t
 
 **Array**: An in-memory representation of a single on-disk TileDB array.  
 **ArraySchema**: Defines an array.  
-**Attribute**: Defines a single attribut.  
+**Attribute**: Defines a single attribute.  
 **Domain**: Defines the array domain.  
 **Dimension**: Defines a dimension within the array domain.  
 **FragmentMetadata**:  An in-memory representation of a single on-disk fragment's metadata.  
