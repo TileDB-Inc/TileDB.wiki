@@ -73,6 +73,11 @@ To run from the super build with bash from the `tiledb/sm/serialization` directo
 export BUILD_DIR=/path/to/tiledb_build
 PATH=${PATH}:$BUILD_DIR/externals/install/bin $BUILD_DIR/externals/install/bin/capnp compile -I $BUILD_DIR/externals/install/include -oc++ tiledb-rest.capnp
 ```
+or after `vcpkg` :
+```
+export BUILD_DIR=/path/to/tiledb_build
+PATH=${PATH}:$BUILD_DIR/vcpkg_installed/x64-osx/tools/capnproto $BUILD_DIR/vcpkg_installed/x64-osx/tools/capnproto/capnp compile -I $BUILD_DIR/vcpkg_installed/x64-osx/include -oc++ tiledb-rest.capnp
+```
 
 ##### Using System Cap'n Proto
 
